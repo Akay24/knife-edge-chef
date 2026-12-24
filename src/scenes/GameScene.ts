@@ -16,6 +16,7 @@ export class GameScene extends Phaser.Scene {
   private knifeAnim = 0; private item!: Item; private feedbackT = 0;
   constructor() { super(SCENES.GAME); }
   public create(): void {
+    this.cameras.main.setBackgroundColor(PALETTE.bgDeep);
     addAmbientBackdrop(this, PALETTE.accent, 14);
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => { if (this.state === 'PLAYING') burstFX(this, p.x, p.y, PALETTE.accent, 12); });
     this.state = 'PLAYING'; this.score = 0; this.combo = 0; this.strikes = 0; this.knifeAnim = 0; this.feedbackT = 0;
@@ -25,7 +26,7 @@ export class GameScene extends Phaser.Scene {
     this.scoreText = this.add.text(20, 18, '0', { fontFamily: GAME_CONSTANTS.FONT_FAMILY, fontSize: '32px', fontStyle: 'bold', color: PALETTE.textPrimary }).setResolution(res).setDepth(5);
     this.badgeText = this.add.text(this.scale.width / 2, this.scale.height * 0.34, '', { fontFamily: GAME_CONSTANTS.MONO_FAMILY, fontSize: '18px', fontStyle: 'bold', color: PALETTE.accentCss }).setOrigin(0.5).setResolution(res).setDepth(5);
     const pBtn = this.add.text(this.scale.width - 24, 24, '⏸', { fontSize: '24px', color: '#fff7ed' }).setOrigin(1, 0).setInteractive({ useHandCursor: true }).setDepth(5);
-    pBtn.on('pointerdown', (p: Phaser.Input.Pointer) => { p.event.stopPropagation(); this.pauseGame(); });
+    pBtn.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, e: Phaser.Types.Input.EventData) => { e.stopPropagation(); this.pauseGame(); });
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => { if (p.x > this.scale.width - 70 && p.y < 70) return; this.slice(); });
     const onKey = (e: KeyboardEvent) => { if (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowDown') { e.preventDefault(); this.slice(); } else if (e.code === 'Escape' || e.code === 'KeyP') this.pauseGame(); };
     window.addEventListener('keydown', onKey);
@@ -101,7 +102,7 @@ export class GameScene extends Phaser.Scene {
       if (this.item.splitOffset > 110) this.spawnItem();
     }
     const g = this.gfx; g.clear();
-    g.fillStyle(PALETTE.bgDeep, 1).fillRect(0, 0, width, height);
+    
     // Warm overhead glow
     g.fillStyle(PALETTE.accent, 0.08).fillCircle(cutX, boardY - 60, 170);
     // Cutting board
