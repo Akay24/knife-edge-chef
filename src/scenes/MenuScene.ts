@@ -1,3 +1,4 @@
+import { addAmbientBackdrop, burstFX } from '../ui/GameFX';
 import Phaser from 'phaser';
 import { audioManager } from '../audio/AudioManager';
 import { GAME_CONSTANTS, PALETTE, SCENES } from '../config/constants';
@@ -7,6 +8,8 @@ import { formatScore, getTextResolution } from '../utils/helpers';
 export class MenuScene extends Phaser.Scene {
   constructor() { super(SCENES.MENU); }
   public create(): void {
+    addAmbientBackdrop(this, PALETTE.accent, 22);
+    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => burstFX(this, p.x, p.y, PALETTE.accent, 10));
     const { width, height } = this.scale; const res = getTextResolution();
     const g = this.add.graphics(); g.fillStyle(PALETTE.bgDeep, 1).fillRect(0, 0, width, height);
     g.fillStyle(PALETTE.board, 0.7).fillRoundedRect(width * 0.1, height * 0.78, width * 0.8, 36, 10);
